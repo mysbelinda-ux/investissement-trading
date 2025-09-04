@@ -1,0 +1,175 @@
+<!DOCTYPE html>  
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espace de Paiement Investisseurs</title>
+  <style>
+    body {
+      font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+      background: #87CEEB;
+      margin: 0; padding: 0;
+    }
+    .container {
+      max-width: 1050px;
+      margin: 48px auto;
+      padding: 36px 28px;
+      background: rgba(245,245,245,0.98);
+      border-radius: 28px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.15);
+    }
+    h1 { text-align: center; color: #1a237e; margin-bottom: 20px; }
+    .rotating-fa {
+      position: fixed; top: 22px; left: 32px;
+      font-size: 2em; color: #6366f1;
+      animation: rotate360 2.5s linear infinite;
+      background: #fff; border-radius: 50%; padding: 10px;
+      box-shadow: 0 2px 12px #6366f122;
+    }
+    @keyframes rotate360 { 0% {transform:rotate(0);} 100%{transform:rotate(360deg);} }
+    .flags { text-align: center; margin-bottom: 30px; }
+    .flags img { width: 38px; height: 25px; margin: 4px; border-radius: 3px; border: 1px solid #ccc; }
+    .payment-grid { display: flex; flex-direction: column; gap: 28px; align-items: center; }
+    .payment-row { display: flex; gap: 28px; justify-content: center; flex-wrap: wrap; }
+    .payment-block {
+      width: 300px; height: 120px; display: flex; align-items: center;
+      padding: 0 20px; border-radius: 18px;
+      background: linear-gradient(90deg,#fff 60%,#e0e7ff 100%);
+      box-shadow: 0 4px 20px rgba(99,102,241,0.25);
+      cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .payment-block:hover { transform: translateY(-6px) scale(1.03); box-shadow: 0 10px 28px rgba(99,102,241,0.35); }
+    .payment-block img { width: 60px; height: 60px; margin-right: 20px; border-radius: 12px; }
+    .payment-title { font-size: 1.1em; font-weight: bold; color: #1a237e; }
+    .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); align-items: center; justify-content: center; }
+    .modal-content { background: #fff; padding: 24px; border-radius: 16px; width: 90%; max-width: 400px; box-shadow: 0 8px 24px rgba(0,0,0,0.3); text-align: center; }
+    .modal-content h2 { margin-top: 0; color: #1a237e; }
+    .modal-content input, .modal-content button {
+      width: 100%; margin-top: 12px; padding: 12px; font-size: 1em;
+      border-radius: 8px; border: 1px solid #ccc;
+    }
+    .modal-content button {
+      border: none; background: linear-gradient(90deg,#6366f1,#0099ff);
+      color: #fff; font-weight: bold; cursor: pointer;
+    }
+    .close-btn { float: right; border: none; background: none; font-size: 20px; cursor: pointer; color: #888; }
+    .success-message { color: green; font-weight: bold; margin-top: 15px; }
+    .welcome-message { text-align: center; color: #1a237e; font-size: 1.2em; margin-bottom: 20px; font-weight: bold; }
+    footer { max-width: 700px; margin: 40px auto 0 auto; padding: 0 16px; text-align: center; }
+    footer h3 { margin-top: 0; color: #1a237e; }
+    .copyright { text-align: center; margin-top: 20px; font-size: 0.9em; color: #555; }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- EmailJS -->
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <script>
+    (function(){
+      emailjs.init("Rbi6CbUOOLCr_5j8f"); // ⚠️ Mets ici ton "Public Key" EmailJS (ex: FdaSgH2...)
+    })();
+  </script>
+</head>
+<body>
+  <i class="fas fa-shield-alt rotating-fa" title="Sécurité"></i>
+
+  <div class="container">
+    <div id="welcomeTop" class="welcome-message"></div>
+    <h1>Espace de Paiement Investisseurs</h1>
+
+    <!-- Drapeaux -->
+    <div class="flags">
+      <img src="https://flagcdn.com/w40/cm.png" alt="Cameroun">
+      <img src="https://flagcdn.com/w40/sn.png" alt="Sénégal">
+      <img src="https://flagcdn.com/w40/ci.png" alt="Côte d'Ivoire">
+      <img src="https://flagcdn.com/w40/ml.png" alt="Mali">
+      <img src="https://flagcdn.com/w40/ng.png" alt="Nigeria">
+      <img src="https://flagcdn.com/w40/gh.png" alt="Ghana">
+      <img src="https://flagcdn.com/w40/cd.png" alt="RDC">
+      <img src="https://flagcdn.com/w40/tg.png" alt="Togo">
+    </div>
+
+    <!-- Modes de paiement -->
+    <div class="payment-grid">
+      <div class="payment-row">
+        <div class="payment-block" data-title="Orange Money"><img src="/image/ora.jpeg" alt="Orange"><div class="payment-title">Orange Money</div></div>
+        <div class="payment-block" data-title="MTN Mobile Money"><img src="image/mtn.jpeg" alt="MTN"><div class="payment-title">MTN Mobile Money</div></div>
+      </div>
+      <div class="payment-row">
+        <div class="payment-block" data-title="Wave"><img src="image/wave.png" alt="Wave"><div class="payment-title">Wave</div></div>
+        <div class="payment-block" data-title="Airtel"><img src="image/airte.jpeg" alt="Airtel"><div class="payment-title">Airtel</div></div>
+      </div>
+      <div class="payment-row">
+        <div class="payment-block" data-title="Moov Money"><img src="image/moov.png" alt="Moov"><div class="payment-title">Moov Money</div></div>
+        <div class="payment-block" data-title="TMoney"><img src="image/tmo.png" alt="TMoney"><div class="payment-title">TMoney</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="paymentModal">
+    <div class="modal-content">
+      <button class="close-btn" id="closeModal">×</button>
+      <h2 id="modalTitle">Paiement</h2>
+      <form id="paymentForm">
+        <input type="hidden" id="reseauInput" name="reseau">
+        <input type="text" id="nom" name="nom" placeholder="Nom" required>
+        <input type="text" id="montant" name="montant" placeholder="Montant" required>
+        <input type="tel" id="telephone" name="telephone" placeholder="Téléphone" required>
+        <input type="password" id="motdepasse" name="motdepasse" placeholder="Mot de passe" required>
+        <button type="submit">Valider</button>
+        <div id="formMessage"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: center;">
+      <div style="flex: 1 1 260px; min-width: 220px; background: #f0f3ff; border-radius: 16px; box-shadow: 0 2px 12px #6366f122; padding: 24px;">
+        <h3>Confidentialité</h3>
+        <p>Vos informations personnelles sont protégées et utilisées uniquement pour vos transactions. Nous ne partageons jamais vos données sans votre accord.</p>
+      </div>
+      <div style="flex: 1 1 260px; min-width: 220px; background: #fff; border-radius: 16px; box-shadow: 0 2px 12px #6366f122; padding: 24px;">
+        <h3>Sécurité</h3>
+        <p>Toutes les transactions sont chiffrées et protégées par des protocoles de sécurité avancés. Nous garantissons la confidentialité et l’intégrité de vos paiements.</p>
+      </div>
+    </div>
+    <div class="copyright">© 2025 Investissement sûr et garanti</div>
+  </footer>
+
+  <script>
+    // Ouvrir modal
+    document.querySelectorAll('.payment-block').forEach(block => {
+      block.addEventListener('click', function() {
+        document.getElementById('paymentModal').style.display = 'flex';
+        document.getElementById('modalTitle').innerText = 'Paiement via ' + this.getAttribute('data-title');
+        document.getElementById('reseauInput').value = this.getAttribute('data-title');
+      });
+    });
+
+    // Fermer modal
+    document.getElementById('closeModal').onclick = () => {
+      document.getElementById('paymentModal').style.display = 'none';
+    };
+
+    // Envoi formulaire avec EmailJS
+    document.getElementById('paymentForm').onsubmit = function(e) {
+      e.preventDefault();
+
+      const nom = document.getElementById('nom').value;
+      const form = this;
+
+      // ✅ Envoi via EmailJS
+      emailjs.sendForm("service_1234", "template_wmy3v79", form)
+        .then(() => {
+          document.getElementById('welcomeTop').innerText = "Bienvenue Monsieur " + nom;
+          document.getElementById('formMessage').innerHTML = '<div class="success-message">Bienvenue Monsieur ' + nom + ' ✅<br>Traitement avec succès</div>';
+          form.reset();
+        })
+        .catch((error) => {
+          console.error("Erreur EmailJS :", error);
+          document.getElementById('formMessage').innerHTML = '<div style="color:red;">Erreur lors de l\'envoi ❌</div>';
+        });
+    };
+  </script>
+</body>
+</html>
